@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My ECE ePortfolio</title>
+    <!-- Added Google Fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #003057; /* Georgia Tech Blue */
+            --secondary-color: #B3A369; /* Georgia Tech Gold */
+            --text-color: #333;
+            --bg-color: #e9ecef; /* Slightly darker background for contrast */
+            --white: #ffffff;
+            --card-bg: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling to sections */
+            scroll-padding-top: 90px; /* Prevents sticky nav from covering headers */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            /* Subtle geometric background pattern */
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background-color: var(--primary-color);
+            padding: 1.2rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem; /* Bigger font */
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Highlight for active section */
+        nav a.active {
+            color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        h2 {
+            margin-top: 50px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 30px;
+            background-color: var(--secondary-color);
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: var(--secondary-color);
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 12px 24px;
+            text-decoration: none !important;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--white);
+            color: var(--primary-color) !important;
+        }
+
+        /* --- Profile Section --- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 6px solid var(--white);
+            box-shadow: 0 0 0 4px var(--secondary-color);
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Project Cards --- */
+        .project-card {
+            background: var(--white);
+            border: 1px solid #eaeaea;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Graphics & Placeholders --- */
+        .image-placeholder {
+            width: 100%;
+            min-height: 350px;
+            background-color: #e9ecef;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            margin: 25px 0;
+            border: 3px dashed #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .image-placeholder img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background-color: #e9ecef;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Procedural Discovery Project Steps --- */
+        .process-steps {
+            position: relative;
+            margin: 30px 0 30px 20px;
+            padding-left: 40px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .step-marker {
+            position: absolute;
+            left: -64px; /* Adjust based on padding and border */
+            top: -5px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 2px var(--secondary-color);
+        }
+
+        /* --- Grid for optional sections --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 15px;
+                border-radius: 8px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            nav a {
+                font-size: 1rem;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .process-steps {
+                margin-left: 10px;
+                padding-left: 25px;
+            }
+            .step-marker {
+                left: -48px;
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About Me</a></li>
+            <li><a href="#resume" class="nav-link">Resume</a></li>
+            <li><a href="#goals" class="nav-link">Career Goals</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- STEP 2: SUMMARY / INTRODUCTION -->
+        <section id="home">
+            <div class="profile-header">
+                <div class="profile-pic">
+                    <!-- Replace with your image URL or file -->
+                    <img src="pranav.png" alt="Profile Picture">
+                </div>
+                <div>
+                    <h1>Pranav Shankar</h1>
+                    <p><strong>Electrical Engineering Student</strong> at Georgia Tech</p>
+                    <a href="#projects" class="btn">View My Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: BIOGRAPHY / ABOUT ME -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                Hello! I am a first-year ECE student with a keen interest in Electrical Systems and Circuit Technology. 
+                My journey into engineering began when I joined my first robotics club in 6th grade. I loved it so much I went back every year til I graduated. I also gave several speeches on the different subdivisions of Artificial Intelligence. Electrical Engineering was an easy way to continue that initial interest into something more concrete. 
+            </p>
+            <p>
+                 I enjoy the collaborative nature of engineering and 
+                am always looking for opportunities to think creatively and solve problems. I am driven by a curiosity to understand 
+                how things work and persevere through my failures to become a better person.
+            </p>
+        </section>
+
+        <!-- STEP 2: RESUME -->
+        <section id="resume">
+            <h2>Resume</h2>
+            <p>Click below to download my resume.</p>
+            <!-- Replace href with link to your actual PDF file -->
+            <a href="Resume.pdf" class="btn" target="_blank">Download Resume (PDF)</a>
+        </section>
+
+        <!-- STEP 2: CAREER GOALS -->
+        <section id="goals">
+            <h2>Career Goals</h2>
+            <p>
+                <strong>Long-term Goal:</strong> I'd like to work in the sustainable energy industry, or at least an energy company to help power our future.
+            </p>
+            <p>
+                <strong>Action Plan (Here to There):</strong>
+            </p>
+            <ul>
+                <li><strong>Current:</strong> Maintain strong GPA and master core ECE fundamentals. <span style="color: #666;">(Hint: Revisit ECE Roadmap)</span></li>
+                <li><strong>Short-term:</strong> Use my Co-op in summer 2027 to gain hands on experience in the industry and use it to boost my resume for future oppertunities.</li>
+                <li><strong>Medium-term:</strong> Participate in undergraduate research opportunities (URO) or join a competitive design team.</li>
+		<li><strong>Long-term:</strong> Learn as much as I can and work hard outside of school to build my resume enough to get a good job.</li>
+            </ul>
+        </section>
+
+        <!-- STEP 2: TECHNICAL PROJECTS -->
+        <section id="projects">
+            <h2>Technical Project Samples</h2>
+            
+            <!-- DISCOVERY PROJECT FEATURE -->
+            <div class="project-card">
+                <h3>Discovery Project: Humidity Sensor</h3>
+                <div class="project-meta">Discovery Project Showcase Entry</div>
+                
+                <!-- Placeholder for Image/Visual -->
+                <div class="image-placeholder">
+                    <p><strong>Primary Project Image</strong></p>
+                    <p>[Insert Photo/Graphic of Project Here]</p>
+                    <!-- <img src="project-image.jpg" alt="Project Image"> -->
+                </div>
+
+                <p><strong>Short Overview:</strong></p>
+                
+                <!-- PROCEDURAL DISCOVERY PROCESS -->
+                <div class="process-steps">
+                    
+                    <div class="step">
+                        <div class="step-marker">1</div>
+                        <div class="step-title">The Problem</div>
+                        <p>
+                            Describe the problem you identified in the Discovery Project Showcase.  
+                            I initailly wanted to create a daylight sensor that could accurately measure light levels in a room. However, upon speaking with the helpers at Hive I was told that they don't have a sensor that could detect light, but they did tell me that they had several humidity sensors in stock. So I switched my idea to measure the humidity in the surrounding area.
+                        </p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-marker">2</div>
+                        <div class="step-title">The Process</div>
+                        <p>
+                            Describe your design thinking process. How did you brainstorm? What prototyping methods did you use? What were the constraints?
+                            [Write approx. 150 words here].
+                        </p>
+                        <!-- Added extra space for a process graphic -->
+                        <div class="image-placeholder" style="min-height: 200px; margin-top: 15px;">
+                            <p>[Optional: Insert diagram, sketch, or process photo here]</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-marker">3</div>
+                        <div class="step-title">The Outcome</div>
+                        <p>
+                            What were the results? Did you meet your goals? What did you learn?
+                            [Write approx. 150 words here].
+                        </p>
+                    </div>
+
+                </div>
+                
+                <p><strong>Optional:</strong> <a href="#">Link to Video Showcase</a></p>
+            </div>
+<!-- NEW SECTION: IMAGE GALLERY -->
+        <section id="gallery">
+            <h2>Image Gallery</h2>
+            <p>The different stages of the project.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <!-- <img src="gallery1.jpg" alt="Parts"> -->
+                    <span>Photo 1</span>
+                </div>
+                <div class="gallery-item">
+                    <!-- <img src="gallery2.jpg" alt="Soldering"> -->
+                    <span>Photo 2</span>
+                </div>
+                <div class="gallery-item">
+                    <!-- <img src="gallery3.jpg" alt="Inital Tests"> -->
+                    <span>Photo 3</span>
+                </div>
+                <div class="gallery-item">
+                    <!-- <img src="gallery4.jpg" alt="First Success"> -->
+                    <span>Photo 4</span>
+                </div>
+            </div>
+        </section>
+
+            <!-- OTHER PROJECTS -->
+            <h3>Other Projects</h3>
+            <div class="project-card">
+                <h4>Depth Camera Testing</h4>
+                <p>This project tested the efficacy of using rudimentary depth cameras during in-field planting. The project used a depth camera and seeds of decreasing sizes to test whether the depth camera could detect how deep they were planted. The camera also had to locate seeds from different heights, simulating different planter models. Finally, the camera had to be tested during planting conditions.</p>
+                <!-- Added image placeholder for other projects -->
+                <div class="image-placeholder" style="min-height: 250px;">
+    <img src="Internship Project.jpg" alt="Internship Project">
+</div>
+                <div class="project-card">
+                <h4>Varients of AI</h4>
+                <p>Gave various speeches on the different types of AI in robotics. I talked about basic intelligences such as video game AIs and simple bots. Then, I talked about web crawlers and algorithm bots, and, in a similar fashion, intelligences such as Siri or Bixby, which use those web crawlers and speech recognition to seem more advanced than they are. Finally, I talked about true Artificial Intelligence, which uses a multistep training process and advanced hardware to learn on its own. I used this speech to spread understanding of the technology around us and how it impacts our lives.</p>
+                <!-- Added image placeholder for other projects -->
+                <div class="image-placeholder" style="min-height: 250px;">
+    <img src="robot.jpg" alt="Ai">
+</div>
+
+        </section>
+
+        
+        <!-- STEP 3: ADDITIONAL SECTIONS (Optional) -->
+        <section id="experience">
+            <h2>Experience & Skills</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Experience</h3>
+                    <ul>
+                        <li><strong>Supply Chain Worker</strong> - Tift Regional Hospital</li>
+			<li><strong>Student Researcher</strong> - University of Georgia</li>
+                        <li><strong>Student Council Member</strong> - Student Council</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Skills</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>Office 365 Certification</li>
+                        <li>Public Speaking</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="interests">
+            <h2>Interests & Hobbies</h2>
+            <p>Outside of engineering, I enjoy Reading, Painting, and Swimming.</p>
+        </section>
+
+        <!-- STEP 3: CONTACT -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Let's connect!</p>
+            <p>
+                <strong>Email:</strong> <a href="mailto:pshankar41.email@gatech.edu">pshankar41.email@gatech.edu</a><br>
+                <strong>LinkedIn:</strong> <a href="www.linkedin.com/in/pranav-shankar-273a24377">www.linkedin.com/in/pranav-shankar-273a24377</a><br>
+                <strong>GitHub:</strong> <a href="#">github.com/yourusername</a>
+            </p>
+        </section>
+
+    </div>
+
+    <footer style="text-align: center; padding: 30px 20px; color: #666; font-size: 0.9rem; background-color: var(--primary-color); color: white; margin-top: 40px;">
+        &copy; 2026 Pranav ShankarGeorgia Tech ECE ePortfolio
+    </footer>
+
+    <!-- JAVASCRIPT FOR ACTIVE NAVIGATION HIGHLIGHTING -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // Triggers when 30% of the section is visible
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove active class from all links
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        
+                        // Add active class to the link corresponding to the current section
+                        const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
